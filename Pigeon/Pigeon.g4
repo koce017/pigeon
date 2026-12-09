@@ -1,6 +1,9 @@
 grammar Pigeon;
 
-program : functionDecl* main=mainFunction functionDecl* EOF ;
+program
+    : (varDecl | functionDecl)* main=mainFunction (varDecl | functionDecl)* EOF
+    ;
+
 functionDecl : TYPE ID '(' functionParams? ')' stmtBlock ;
 functionParams : TYPE ID (',' TYPE ID)* ;
 functionCall : ID '(' functionArgs? ')' ;

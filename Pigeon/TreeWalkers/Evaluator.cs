@@ -34,7 +34,10 @@ namespace Kostic017.Pigeon
         public override object VisitProgram([NotNull] PigeonParser.ProgramContext context)
         {
             functionScopes.Push(new FunctionScope(analyser.GlobalScope));
-            
+
+            foreach (var varDecl in context.varDecl())
+                analyser.GlobalScope.Assign(varDecl.ID().GetText(), Visit(varDecl.expr()));
+
             try
             {
                 Visit(context.main);

@@ -22,11 +22,7 @@ namespace Kostic017.Pigeon
         {
             this.errorBag = errorBag;
             GlobalScope = globalScope;
-        }
-
-        public override void EnterProgram([NotNull] PigeonParser.ProgramContext context)
-        {
-            scope = new Scope(GlobalScope);
+            scope = globalScope;
         }
 
         public override void EnterFunctionDecl([NotNull] PigeonParser.FunctionDeclContext context)
