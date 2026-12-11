@@ -54,7 +54,7 @@ string get_char_at(string str, int index);
 string set_char_at(string str, int index, string ch);
 
 int len(list<T> l);
-void sort(list<T> l, string direction);
+void sort(list<T> l, string direction); // ASC, DESC
 void list_add(list<T> l, T element);
 
 bool set_in(set s, T element);

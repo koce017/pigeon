@@ -73,9 +73,9 @@ namespace Kostic017.Pigeon
             var functionDeclarator = new FunctionDeclarator(errorBag, globalScope);
             walker.Walk(functionDeclarator, tree);
 
-            // global variables are analysed first so they are visible in every function, wherever they are declared
             var program = (PigeonParser.ProgramContext)tree;
             analyser = new SemanticAnalyser(errorBag, globalScope);
+            // global variables are analysed first so they are visible in every function
             foreach (var varDecl in program.varDecl())
                 walker.Walk(analyser, varDecl);
             foreach (var functionDecl in program.functionDecl())
@@ -150,7 +150,7 @@ namespace Kostic017.Pigeon
             var list = (List<object>) args[0];
             var order = (string) args[1];
             list.Sort();
-            if (order == "desc")
+            if (order == "DESC")
                 list.Reverse();
             return null;
         }

@@ -6,7 +6,6 @@ using Kostic017.Pigeon.Symbols;
 using Kostic017.Pigeon.Operators;
 using System.Collections.Generic;
 using System.Linq;
-using System;
 
 namespace Kostic017.Pigeon
 {
@@ -53,7 +52,7 @@ namespace Kostic017.Pigeon
             if (context.functionArgs() != null)
                 foreach (var arg in context.functionArgs().expr())
                     argTypes.Add(Types.Get(arg));
-            
+
             string signature = $"{context.ID().GetText()}({string.Join(", ", argTypes.Select(a => a.Name))})";
 
             if (!GlobalScope.TryGetFunction(signature, out var function))
@@ -76,6 +75,33 @@ namespace Kostic017.Pigeon
                 var argumentType = Types.Get(argument);
                 if (function.Parameters[i].Type != PigeonType.Any && argumentType != function.Parameters[i].Type)
                     errorBag.ReportInvalidArgumentType(argument.GetTextSpan(), i + 1, function.Parameters[i].Type, argumentType);
+            }
+
+            ValidateBuiltinFunctionCalls(context);
+        }
+        
+        private void ValidateBuiltinFunctionCalls([NotNull] PigeonParser.FunctionCallContext context)
+        {
+            if (context.ID().GetText() == "sort")
+            {
+                var secondArg = context.functionArgs().expr(1);
+                if (secondArg is PigeonParser.StringLiteralContext stringLiteral)
+                {
+                    var stringValue = stringLiteral.GetText();
+                    var unquotedValue = stringValue.Substring(1, stringValue.Length - 2);
+
+                    if (unquotedValue != "ASC" && unquotedValue != "DESC")
+                        errorBag.ReportInvalidSortOrder(secondArg.GetTextSpan());
+                }
+            }
+            else if (context.ID().GetText() == "set_char_at")
+            {
+                var thirdArg = context.functionArgs().expr(2);
+                if (thirdArg is PigeonParser.StringLiteralContext stringLiteral)
+                {
+                    if (stringLiteral.GetText().Length != 3) // check if the string literal is a single character (including quotes)
+                        errorBag.ReportCharacterExpectedArgument(thirdArg.GetTextSpan());
+                }
             }
         }
 

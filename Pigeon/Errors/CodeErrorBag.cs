@@ -88,6 +88,16 @@ namespace Kostic017.Pigeon.Errors
             Report($"Index {index} is out of bounds for length {length}", textSpan);
         }
 
+        internal void ReportInvalidSortOrder(TextSpan textSpan)
+        {
+            Report($"Sort order must be 'ASC' or 'DESC'", textSpan);
+        }
+
+        internal void ReportCharacterExpectedArgument(TextSpan textSpan)
+        {
+            Report($"Third argument must be a single character string", textSpan);
+        }
+
         public IEnumerator<CodeError> GetEnumerator()
         {
             return errors.GetEnumerator();

@@ -11,8 +11,8 @@ void main()
         list_add(b, x);
     }
 
-    sort(a, "asc");
-    sort(b, "desc");
+    sort(a, "ASC");
+    sort(b, "DESC");
 
     for i = 0 to n - 1
         print(a[i]);
