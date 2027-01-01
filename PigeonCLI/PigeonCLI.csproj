@@ -1,9 +1,45 @@
 <Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>PigeonCLI</AssemblyName>
+
+    <!-- Self-contained application -->
+    <SelfContained>true</SelfContained>
+
+    <!-- Bundle application into a single executable -->
+    <PublishSingleFile>true</PublishSingleFile>
+
+    <!-- Include native .NET runtime libraries -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+    <!-- Disable trimming for interpreter compatibility -->
+    <PublishTrimmed>false</PublishTrimmed>
+
+    <!-- Embed debugging symbols -->
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Pigeon\Pigeon.csproj" />
   </ItemGroup>
+
+  <!-- Keep Pigeon.dll and Antlr4.Runtime.dll outside the EXE -->
+  <Target Name="ExcludePigeonDependenciesFromSingleFile"
+          BeforeTargets="_ComputeFilesToBundle">
+
+    <ItemGroup>
+      <ResolvedFileToPublish
+          Update="@(ResolvedFileToPublish)"
+          Condition="'%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'Pigeon.dll' Or
+                     '%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'Antlr4.Runtime.dll'">
+
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+
+      </ResolvedFileToPublish>
+    </ItemGroup>
+
+  </Target>
+
 </Project>
